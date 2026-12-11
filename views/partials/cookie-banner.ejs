@@ -1,0 +1,73 @@
+<div id="cookie-consent-banner" style="
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #fdf8ef;
+  border-top: 4px solid #1a6b4a;
+  padding: 16px;
+  z-index: 9999;
+  max-width: 100%;
+  font-family: Arial, sans-serif;
+">
+  <div style="max-width: 800px; margin: 0 auto; color: #333;">
+    <p style="margin: 0 0 12px;">
+      نستخدم ملفات الكوكيز لتحسين تجربتك على منصة "السلسبيل". من خلال الاستمرار، فإنك توافق على استخدامنا للكوكيز. للمزيد من المعلومات، شاهد <a href="/cookie-policy">سياسة الكوكيز</a>.
+    </p>
+    <div style="display: flex; justify-content: flex-end; gap: 12px;">
+      <button id="btn-reject-cookies"
+        style="background: #e8dcc8; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-size: 0.9rem;">
+        رفض
+      </button>
+      <button id="btn-accept-cookies"
+        style="background: #1a6b4a; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-size: 0.9rem;">
+        قبول
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Check if user has already consented
+  function hasConsented() {
+    return localStorage.getItem('cookie_consent') === 'accepted';
+  }
+
+  // Check if banner should be shown (first visit or consent cleared)
+  function shouldShowBanner() {
+    // Show if no consent given and not already accepted
+    if (!hasConsented()) {
+      return true;
+    }
+    return false;
+  }
+
+  // Initialize banner
+  document.addEventListener('DOMContentLoaded', function() {
+    const banner = document.getElementById('cookie-consent-banner');
+    const btnAccept = document.getElementById('btn-accept-cookies');
+    const btnReject = document.getElementById('btn-reject-cookies');
+    const wpCookies = wp.cookieConsent || {};
+    
+    if (!shouldShowBanner()) {
+      banner.style.display = 'none';
+      return;
+    }
+    
+    banner.style.display = 'block';
+    
+    // Accept cookies
+    btnAccept.addEventListener('click', function() {
+      localStorage.setItem('cookie_consent', 'accepted');
+      banner.style.display = 'none';
+      // Here you could optionally load non-essential scripts
+    });
+    
+    // Reject cookies
+    btnReject.addEventListener('click', function() {
+      localStorage.setItem('cookie_consent', 'rejected');
+      banner.style.display = 'none';
+      // Optionally, you could still allow essential cookies
+    });
+  });
+</script>
